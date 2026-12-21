@@ -9,7 +9,7 @@ Obsidian で図面とノートをつなぐ [Excalidraw プラグイン](https://
 **本家と同じ ID を使う置き換え版です。同じ保管庫で両方を有効にはできません。** 本家のコマンド ID、スクリプト、設定ファイルの参照を保つため、ID は `obsidian-excalidraw-plugin` のままです。コミュニティプラグインで本家を更新すると、Enhanced が上書きされます。
 
 1. まずテスト用保管庫で試してください。移行前に保管庫とプラグインフォルダ全体をバックアップし、Obsidian を終了します。本家をアンインストールすると設定が消える場合があります。
-2. 公開後は [Enhanced の Releases](https://github.com/cozy51/obsidian-excalidraw-enhanced/releases) から同じ版の `main.js`、`manifest.json`、`styles.css` を取得します。公開前は下記のビルド結果を使います。
+2. [インストール用 ZIP（2.30.1）をダウンロード](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/Excalidraw-Enhanced-2.30.1.zip)して解凍します。ZIP 内の `main.js`、`manifest.json`、`styles.css` を使います。リポジトリ直下の `styles.css` は開発用です。以前に `excalidraw-enhanced` フォルダへ同じ ID のプラグインを配置した場合は、そのフォルダを `plugins` の外へ移動してください。
 3. 保管庫の `.obsidian/plugins/obsidian-excalidraw-plugin/` に上記3ファイルだけを配置します。設定フォルダを変更している場合はその場所を使います。既存の `data.json`、図面、テンプレート、スクリプトは残します。
 4. Obsidian を起動し、コミュニティプラグインで **Excalidraw Enhanced** を有効にします。元に戻す場合は終了後にバックアップを復元します。
 
