@@ -9,7 +9,9 @@ import { parseAst } from "rollup/parseAst";
 
 const root = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
-const code = read("dist/main.js");
+const separate = process.env.ENHANCED_SEPARATE === "1";
+const output = separate ? "dist/excalidraw-enhanced" : "dist";
+const code = read(`${output}/main.js`);
 const ast = parseAst(code);
 
 function visit(node, callback) {
@@ -209,7 +211,7 @@ test("production main.js remains below the release size target", () => {
   const bytes = Buffer.byteLength(code);
   assert.ok(
     bytes < 5 * 1024 * 1024,
-    `${fileURLToPath(new URL("dist/main.js", root))}: ${bytes} bytes`,
+    `${fileURLToPath(new URL(`${output}/main.js`, root))}: ${bytes} bytes`,
   );
 });
 
@@ -311,11 +313,16 @@ test("Japanese payload maps every key to its source value and settings stay sear
 });
 
 test("Enhanced ships the expected manifest, style sheet and Japanese editor labels", () => {
-  const manifest = JSON.parse(read("dist/manifest.json"));
-  assert.deepEqual(manifest, JSON.parse(read("manifest.json")));
-  assert.equal(manifest.id, "obsidian-excalidraw-plugin");
+  const manifest = JSON.parse(read(`${output}/manifest.json`));
+  const id = separate ? "excalidraw-enhanced" : "obsidian-excalidraw-plugin";
+  assert.deepEqual(manifest, { ...JSON.parse(read("manifest.json")), id });
+  assert.ok(code.includes(JSON.stringify(id)));
+  assert.ok(code.includes(id + ":crop-image"));
+  assert.ok(code.includes(id + ":help"));
+  assert.ok(code.includes("Native root: " + id + "."));
+  if (separate) assert.ok(!code.includes("obsidian-excalidraw-plugin:"));
   assert.equal(manifest.name, "Excalidraw Enhanced");
-  assert.match(read("dist/styles.css"), /excalidraw-settings/);
+  assert.match(read(`${output}/styles.css`), /excalidraw-settings/);
   for (const label of [
     "不透明度",
     "最前面へ移動",

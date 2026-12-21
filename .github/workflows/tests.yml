@@ -37,6 +37,12 @@ jobs:
             dist/manifest.json
             dist/styles.css
           if-no-files-found: error
+      - name: Build and test the separate installation
+        env:
+          ENHANCED_SEPARATE: '1'
+        run: |
+          npm run build
+          npm run test:bundle
   portable:
     runs-on: ubuntu-24.04
     timeout-minutes: 35

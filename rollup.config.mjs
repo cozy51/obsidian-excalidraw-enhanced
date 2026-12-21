@@ -44,7 +44,9 @@ function copyBuildFiles(files, destination) {
   };
 }
 
-const DIST_FOLDER = 'dist';
+const separateInstall = process.env.ENHANCED_SEPARATE === '1';
+const separateId = 'excalidraw-enhanced';
+const DIST_FOLDER = separateInstall ? 'dist/' + separateId : 'dist';
 const absolutePath = path.resolve(DIST_FOLDER);
 fs.mkdirSync(absolutePath, { recursive: true });
 const isProd = (process.env.NODE_ENV === "production");
@@ -335,6 +337,14 @@ function pairedTypeOptions(config) {
 }
 
 const getRollupPlugins = (tsconfig, ...plugins) => [
+  // Scope the alternate ID to runtime references. Keep upstream URLs intact.
+  separateInstall && replace({
+    include: ['src/constants/constants.ts', 'src/core/cli/cliCommands.ts',
+      'src/view/components/menu/{ToolsPanel,EmbeddableActionsMenu}.tsx'],
+    preventAssignment: true,
+    delimiters: ['\\b', '\\b'],
+    'obsidian-excalidraw-plugin': separateId,
+  }),
   chromaParserOnly(),
   typescript(pairedTypeOptions(tsconfig)),
   json(),
@@ -387,7 +397,13 @@ const BUILD_CONFIG = {
     ] : [
       postprocess([[/var React = require\('react'\);/, packageString]]),
     ]),
-    copyBuildFiles(['manifest.json'], DIST_FOLDER),
+    separateInstall ? {
+      name: 'separate-install-manifest',
+      writeBundle() {
+        fs.writeFileSync(path.join(DIST_FOLDER, 'manifest.json'),
+          JSON.stringify({ ...JSON.parse(fs.readFileSync('manifest.json', 'utf8')), id: separateId }, null, 2));
+      },
+    } : copyBuildFiles(['manifest.json'], DIST_FOLDER),
   ),
 };
 

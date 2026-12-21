@@ -6,6 +6,19 @@ Obsidian で図面とノートをつなぐ [Excalidraw プラグイン](https://
 
 ## インストールと本家からの移行
 
+### 本家を残して試す場合（専用 ID 版）
+
+[専用 ID 版 ZIP（2.30.1）](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/Excalidraw-Enhanced-2.30.1-separate.zip) を使うと、本家と別の項目としてインストールできます。**同じ描画形式やビューを登録するため、同時に有効にしないでください。**
+
+1. 本家をオフにし、Obsidian を終了します。既存のプラグインフォルダーを保管庫外へバックアップします。
+2. ZIP 内の `excalidraw-enhanced` を保管庫の `.obsidian/plugins/` に入れます。既存の同名フォルダーには ZIP 内の3ファイルだけを上書きします。`.obsidian/plugins/excalidraw-enhanced/manifest.json` を開き、`id` が `excalidraw-enhanced` であることを確認します。
+3. 設定を引き継ぐ場合は、本家の `data.json` を専用フォルダーへコピーします。既存の設定を上書きする前にバックアップしてください。
+4. 再起動し「コミュニティプラグイン」で **Excalidraw Enhanced** だけを有効にします。元に戻すときは先に Enhanced を無効にします。
+
+専用版では設定とコマンド ID が別になります。ホットキーの再設定が必要です。本家 ID を直接参照する外部スクリプトや連携プラグインには下記の置き換え版を使ってください。専用版のビルドには `npx cross-env ENHANCED_SEPARATE=1 npm run build` を使い、`dist/excalidraw-enhanced/` の3ファイルを配布します。
+
+### 本家の設定やコマンド ID をそのまま使う場合（置き換え版）
+
 **本家と同じ ID を使う置き換え版です。同じ保管庫で両方を有効にはできません。** 本家のコマンド ID、スクリプト、設定ファイルの参照を保つため、ID は `obsidian-excalidraw-plugin` のままです。コミュニティプラグインで本家を更新すると、Enhanced が上書きされます。
 
 1. まずテスト用保管庫で試してください。移行前に保管庫とプラグインフォルダ全体をバックアップし、Obsidian を終了します。本家をアンインストールすると設定が消える場合があります。
