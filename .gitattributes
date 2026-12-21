@@ -2,3 +2,9 @@
 tests/vault/** -text
 tests/vault/Assets/*.pdf binary
 tests/fixtures/*.json text eol=lf
+
+# Preserve installable files byte-for-byte on Windows.
+/main.js -text
+/manifest.json -text
+/styles.css -text
+/styles.source.css -text

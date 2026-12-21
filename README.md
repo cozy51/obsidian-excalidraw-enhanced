@@ -6,23 +6,25 @@ Obsidian で図面とノートをつなぐ [Excalidraw プラグイン](https://
 
 ## インストールと本家からの移行
 
-### 本家を残して試す場合（専用 ID 版）
+### 専用 ID 版（推奨）
+
+リポジトリ直下の [main.js](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/main.js)、[manifest.json](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/manifest.json)、[styles.css](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/styles.css) が専用 ID 版の配布ファイルです。3つとも同じ版を使ってください。
 
 [専用 ID 版 ZIP（2.30.1）](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/Excalidraw-Enhanced-2.30.1-separate.zip) を使うと、本家と別の項目としてインストールできます。**同じ描画形式やビューを登録するため、同時に有効にしないでください。**
 
 1. 本家をオフにし、Obsidian を終了します。既存のプラグインフォルダーを保管庫外へバックアップします。
-2. ZIP 内の `excalidraw-enhanced` を保管庫の `.obsidian/plugins/` に入れます。既存の同名フォルダーには ZIP 内の3ファイルだけを上書きします。`.obsidian/plugins/excalidraw-enhanced/manifest.json` を開き、`id` が `excalidraw-enhanced` であることを確認します。
+2. 保管庫の `.obsidian/plugins/excalidraw-enhanced/` に上記3ファイルを直接置きます。ZIP を使う場合は中の `excalidraw-enhanced` を `.obsidian/plugins/` に入れます。既存の同名フォルダーには3ファイルだけを上書きします。`.obsidian/plugins/excalidraw-enhanced/manifest.json` を開き、`id` が `excalidraw-enhanced` であることを確認します。
 3. 設定を引き継ぐ場合は、本家の `data.json` を専用フォルダーへコピーします。既存の設定を上書きする前にバックアップしてください。
 4. 再起動し「コミュニティプラグイン」で **Excalidraw Enhanced** だけを有効にします。元に戻すときは先に Enhanced を無効にします。
 
-専用版では設定とコマンド ID が別になります。ホットキーの再設定が必要です。本家 ID を直接参照する外部スクリプトや連携プラグインには下記の置き換え版を使ってください。専用版のビルドには `npx cross-env ENHANCED_SEPARATE=1 npm run build` を使い、`dist/excalidraw-enhanced/` の3ファイルを配布します。
+専用版では設定とコマンド ID が別になります。ホットキーの再設定が必要です。本家 ID を直接参照する外部スクリプトや連携プラグインには下記の置き換え版を使ってください。
 
 ### 本家の設定やコマンド ID をそのまま使う場合（置き換え版）
 
 **本家と同じ ID を使う置き換え版です。同じ保管庫で両方を有効にはできません。** 本家のコマンド ID、スクリプト、設定ファイルの参照を保つため、ID は `obsidian-excalidraw-plugin` のままです。コミュニティプラグインで本家を更新すると、Enhanced が上書きされます。
 
 1. まずテスト用保管庫で試してください。移行前に保管庫とプラグインフォルダ全体をバックアップし、Obsidian を終了します。本家をアンインストールすると設定が消える場合があります。
-2. [インストール用 ZIP（2.30.1）をダウンロード](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/Excalidraw-Enhanced-2.30.1.zip)して解凍します。ZIP 内の `main.js`、`manifest.json`、`styles.css` を使います。リポジトリ直下の `styles.css` は開発用です。以前に `excalidraw-enhanced` フォルダへ同じ ID のプラグインを配置した場合は、そのフォルダを `plugins` の外へ移動してください。
+2. [インストール用 ZIP（2.30.1）をダウンロード](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/Excalidraw-Enhanced-2.30.1.zip)して解凍します。ZIP 内の `main.js`、`manifest.json`、`styles.css` を使います。置き換え版には専用 ID 版のファイルを混ぜないでください。以前に `excalidraw-enhanced` フォルダへ同じ ID のプラグインを配置した場合は、そのフォルダを `plugins` の外へ移動してください。
 3. 保管庫の `.obsidian/plugins/obsidian-excalidraw-plugin/` に上記3ファイルだけを配置します。設定フォルダを変更している場合はその場所を使います。既存の `data.json`、図面、テンプレート、スクリプトは残します。
 4. Obsidian を起動し、コミュニティプラグインで **Excalidraw Enhanced** を有効にします。元に戻す場合は終了後にバックアップを復元します。
 
@@ -41,11 +43,12 @@ Node.js 22.22.3 以降と npm を使用します。リポジトリ直下で実�
 npm ci
 node scripts/check-ja.mjs
 npx --no-install tsc --noEmit --skipLibCheck
+npm run build:root
 npm run build
 npm run test:bundle
 ```
 
-配布用の3ファイルは `dist/` に生成されます。ルートの CSS は合成前です。開発用ビルドは `npm run dev` です。既存テスト全体のうち `npm run test:fast` には別途描画エンジンのソースが必要です。[本家の取り込み、エンジンの固定、検査とリリース](docs/ENHANCED-JA.md) を参照してください。
+`npm run build:root` は専用 ID 版をビルドし、テスト合格後に直下の3ファイルを更新します。CSS の編集元は `styles.source.css` です。更新した配布ファイルも一緒にコミットしてください。CI で再ビルドして一致を検査します。`npm run build` は本家置き換え版を `dist/` に生成します。開発用ビルドは `npm run dev` です。既存テスト全体のうち `npm run test:fast` には別途描画エンジンのソースが必要です。[本家の取り込み、エンジンの固定、検査とリリース](docs/ENHANCED-JA.md) を参照してください。
 
 ## 対応範囲と制限
 

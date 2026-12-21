@@ -43,6 +43,7 @@ jobs:
         run: |
           npm run build
           npm run test:bundle
+          node scripts/sync-root.mjs --check
   portable:
     runs-on: ubuntu-24.04
     timeout-minutes: 35

@@ -134,11 +134,11 @@ if (!isLib) {
   const excalidraw_styles = isProd
     ? fs.readFileSync("./node_modules/@zsviczian/excalidraw/dist/obsidian/excalidraw.production.min.css", "utf8")
     : fs.readFileSync("./node_modules/@zsviczian/excalidraw/dist/obsidian/excalidraw.development.css", "utf8");
-  const plugin_styles = fs.readFileSync("./styles.css", "utf8");
+  const plugin_styles = fs.readFileSync("./styles.source.css", "utf8");
   const styles = excalidraw_styles + plugin_styles;
   cssnano()
     .process(styles, {
-      from: path.resolve("styles.css"),
+      from: path.resolve("styles.source.css"),
       to: path.resolve(DIST_FOLDER, "styles.css"),
     })
     .then(result => {
@@ -146,6 +146,7 @@ if (!isLib) {
     })
     .catch(error => {
       console.error('Error while processing CSS:', error);
+      process.exitCode = 1;
     });
 }
 
@@ -397,13 +398,13 @@ const BUILD_CONFIG = {
     ] : [
       postprocess([[/var React = require\('react'\);/, packageString]]),
     ]),
-    separateInstall ? {
-      name: 'separate-install-manifest',
+    {
+      name: 'plugin-manifest',
       writeBundle() {
         fs.writeFileSync(path.join(DIST_FOLDER, 'manifest.json'),
-          JSON.stringify({ ...JSON.parse(fs.readFileSync('manifest.json', 'utf8')), id: separateId }, null, 2));
+          JSON.stringify({ ...JSON.parse(fs.readFileSync('manifest.json', 'utf8')), id: separateInstall ? separateId : 'obsidian-excalidraw-plugin' }, null, 2));
       },
-    } : copyBuildFiles(['manifest.json'], DIST_FOLDER),
+    },
   ),
 };
 
