@@ -5,7 +5,8 @@ import {
   request,
   setIcon,
 } from "obsidian";
-import { SCRIPT_INSTALL_FOLDER } from "../../constants/constants";
+import scriptLabels from "../../lang/scriptStore.ja.json";
+import { LOCALE, SCRIPT_INSTALL_FOLDER } from "../../constants/constants";
 import {
   getPluginRepositoryBlobUrl,
   getPluginRepositoryRawUrl,
@@ -40,6 +41,13 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isUnknownArray = (value: unknown): value is unknown[] =>
   Array.isArray(value);
+
+// Keep upstream names, install paths, and category IDs stable.
+function japaneseLabel(name: string): string | undefined {
+  return LOCALE === "ja" && Object.prototype.hasOwnProperty.call(scriptLabels, name)
+    ? scriptLabels[name as keyof typeof scriptLabels]
+    : undefined;
+}
 
 const isStringArray = (value: unknown): value is string[] =>
   isUnknownArray(value) &&
@@ -355,7 +363,7 @@ export class ScriptInstallPrompt extends Modal {
       value: "",
     });
     this.catalog.categories.forEach((item) => {
-      category.createEl("option", { text: item.name, value: item.name });
+      category.createEl("option", { text: japaneseLabel(item.name) ?? item.name, value: item.name });
     });
     category.value = this.selectedCategory;
     category.addEventListener("change", () => {
@@ -452,6 +460,8 @@ export class ScriptInstallPrompt extends Modal {
           entry.name,
           entry.author,
           entry.categories.join(" "),
+          japaneseLabel(entry.name),
+          ...entry.categories.map(japaneseLabel),
           this.getDescription(entry),
         ]
           .join(" ")
@@ -524,13 +534,14 @@ export class ScriptInstallPrompt extends Modal {
         text: `${t("SCRIPT_STORE_BY")} ${entry.author}`,
       });
     }
-    text.createEl("p", { text: this.getDescription(entry) });
+    text.createEl("p", { text: japaneseLabel(entry.name) ?? this.getDescription(entry) });
 
     const footer = card.createDiv({
       cls: "excalidraw-script-store__card-footer",
     });
     const categoryText = entry.categories
       .filter((name) => name !== FEATURED_CATEGORY)
+      .map(name => japaneseLabel(name) ?? name)
       .slice(0, 2)
       .join(" · ");
     footer.createSpan({ text: categoryText });
@@ -686,7 +697,7 @@ export class ScriptInstallPrompt extends Modal {
       cls: "excalidraw-script-store__detail-tags",
     });
     entry.categories.forEach((category) =>
-      tags.createSpan({ text: category, cls: "excalidraw-script-store__tag" }),
+      tags.createSpan({ text: japaneseLabel(category) ?? category, cls: "excalidraw-script-store__tag" }),
     );
 
     const actions = title.createDiv({
@@ -711,6 +722,8 @@ export class ScriptInstallPrompt extends Modal {
       this.renderInstalledScriptManagement(detail, entry);
     }
 
+    const summary = japaneseLabel(entry.name);
+    if (summary) detail.createEl("p", { text: summary });
     const description = detail.createDiv({
       cls: "excalidraw-script-store__detail-description",
     });

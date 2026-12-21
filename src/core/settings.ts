@@ -15,7 +15,8 @@ import {
   LOGO_EXCALIDRAW_MASTERY,
   setRootElementSize,
 } from "src/constants/constants";
-import { t } from "src/lang/helpers";
+import { getJapaneseSettingsLabels, t } from "src/lang/helpers";
+import { addEnglishAliases } from "src/lang/settingSearch";
 import type ExcalidrawPlugin from "src/core/main";
 import { PreviewImageType } from "src/types/utilTypes";
 import { setDynamicStyle } from "src/utils/dynamicStyling";
@@ -431,7 +432,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
   ): SettingDefinition<SettingBindingKey> {
     return annotateMarkdownDefinition(
       {
-        name: `Excalidraw settings utilities · ${scope}`,
+        name: `${t("SETTINGS_TOOLS")} · ${scope}`,
         searchable: false,
         render: (setting) => {
           this.prepareDeclarativeDisplay();
@@ -690,7 +691,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
     return [
       this.createDeclarativeUtilitiesDefinition(scope, false, pagePath),
       this.createSectionDescriptionDefinition(
-        `${scope} · overview`,
+        `${scope} · ${t("SETTINGS_OVERVIEW")}`,
         description,
       ),
       ...items,
@@ -1294,7 +1295,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
     this.declarativePagePathsByTag = null;
     this.declarativeSettingsAdapter.beginBuild(registerBindings);
     return makeDescriptionsReusable([
-      this.createDeclarativeUtilitiesDefinition("Root", true),
+      this.createDeclarativeUtilitiesDefinition(t("SETTINGS_ROOT"), true),
       this.declarativeSettingsAdapter.toDefinition(
         this.getSettingsLayoutSpec(),
       ),
@@ -1315,6 +1316,8 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
       return [];
     }
     const definitions = this.buildSettingDefinitions();
+    const labels = getJapaneseSettingsLabels();
+    if (labels) addEnglishAliases(definitions, labels.english, labels.translated);
     this.declarativeDefinitionsActive = definitions.length > 0;
     return this.declarativeDefinitionsActive ? definitions : [];
   }
@@ -3803,7 +3806,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
       .setDesc(options.desc)
       .addText((text) =>
         text
-          .setPlaceholder(options.placeholder ?? "Enter a number")
+          .setPlaceholder(options.placeholder ?? t("NUMBER_HINT"))
           .setValue(this.plugin.settings[options.key].toString())
           .onChange((value) => {
             const parsedValue = parseInt(value, 10);
@@ -4654,7 +4657,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
         aliases: ["Markdown embed width", "transclusion width"],
         key: "mdSVGwidth",
         emptyValue: 500,
-        placeholder: "Enter a number e.g. 500",
+        placeholder: t("NUMBER_EXAMPLE").replace("{value}", "500"),
       }),
       this.createMarkdownDimensionDefinition({
         name: t("MD_TRANSCLUDE_HEIGHT_NAME"),
@@ -4662,7 +4665,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
         aliases: ["Markdown embed height", "transclusion maximum height"],
         key: "mdSVGmaxHeight",
         emptyValue: 800,
-        placeholder: "Enter a number e.g. 800",
+        placeholder: t("NUMBER_EXAMPLE").replace("{value}", "800"),
       }),
       this.createMarkdownFontDefinition(),
       ...this.toDeclarativeDefinitions(this.getMarkdownImageStyleSpecs()),
@@ -4676,14 +4679,14 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
       desc: fragWithHTML(t("MD_TRANSCLUDE_WIDTH_DESC")),
       key: "mdSVGwidth",
       emptyValue: 500,
-      placeholder: "Enter a number e.g. 500",
+      placeholder: t("NUMBER_EXAMPLE").replace("{value}", "500"),
     });
     this.configureIntegerTextSetting(new Setting(container), {
       name: t("MD_TRANSCLUDE_HEIGHT_NAME"),
       desc: fragWithHTML(t("MD_TRANSCLUDE_HEIGHT_DESC")),
       key: "mdSVGmaxHeight",
       emptyValue: 800,
-      placeholder: "Enter a number e.g. 800",
+      placeholder: t("NUMBER_EXAMPLE").replace("{value}", "800"),
     });
     this.configureMarkdownFontSetting(new Setting(container));
     this.renderSettingSpecs(container, this.getMarkdownImageStyleSpecs());
@@ -4841,7 +4844,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
         control: {
           type: "text",
           key: "latexPreambleLocation",
-          placeholder: "e.g.: preamble.sty",
+          placeholder: t("PREAMBLE_EXAMPLE"),
           vaultPath: {
             kind: "file",
             options: { optional: true, extensions: ["sty"] },
@@ -5464,7 +5467,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
         } else if (typeof value === "number") {
           setting.addText((text) =>
             text
-              .setPlaceholder("Enter a number")
+              .setPlaceholder(t("NUMBER_HINT"))
               .setValue(value.toString())
               .onChange((next) => {
                 const parsed = parseFloat(next);

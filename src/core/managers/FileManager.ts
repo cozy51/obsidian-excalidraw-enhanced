@@ -495,7 +495,7 @@ export class PluginFileManager {
         location.folderPath,
       );
       await createOrOverwriteFile(this.app, fname, this.settings.library);
-      new Notice(`Exported library to ${fname}`, 6000);
+      new Notice(t("NOTICE_LIB_EXPORT") + fname, 6000);
       return;
     }
     download(

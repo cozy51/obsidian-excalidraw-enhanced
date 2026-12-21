@@ -1,0 +1,47 @@
+{
+  "plugin": [
+    "MARKDOWN_IMAGE_CSS",
+    "MARKDOWN_IMAGE_DEFAULT_NOTE",
+    "SETTINGS_TOOLBAR_NOTEBOOKLM",
+    "SETTINGS_TOOLBAR_WIKI",
+    "SETTINGS_TOOLBAR_YOUTUBE",
+    "SETTINGS_TOOLBAR_FOLLOW",
+    "SETTINGS_TOOLBAR_KOFI",
+    "EXCALIDRAW_MASTERY",
+    "AI_PROVIDER_OPTION_OPENAI",
+    "AI_PROVIDER_OPTION_ANTHROPIC",
+    "AI_PROVIDER_OPTION_GOOGLE",
+    "AI_PROVIDER_OPTION_XAI",
+    "AI_IMAGE_MODEL_CAPABILITIES_SIZES_PLACEHOLDER",
+    "EA_HEAD",
+    "SCRIPT_FILE_EXTENSION_MARKDOWN",
+    "SCRIPT_FILE_EXTENSION_JAVASCRIPT",
+    "FONT_GOOGLE_NAME",
+    "SCRIPT_STORE_MASTERY_TITLE",
+    "ES_YOUTUBE_START_DESC",
+    "PROMPT_BUTTON_OK",
+    "EXPORTDIALOG_TAB_PDF",
+    "EXPORTDIALOG_PDF_SETTINGS",
+    "EXPORTDIALOG_EXCALIDRAW",
+    "EXTRAS_GATEWAY_COMP_MATHJAX",
+    "PEN_SETTINGS_STROKE_PRESET_UNSET"
+  ],
+  "editor": [
+    "labels.tab",
+    "element.iframe",
+    "overwriteConfirm.action.excalidrawPlus.title",
+    "mermaid.label",
+    "keys.ctrl",
+    "keys.option",
+    "keys.cmd",
+    "keys.alt",
+    "keys.escape",
+    "keys.enter",
+    "keys.shift",
+    "keys.delete"
+  ],
+  "shortcuts": [
+    "ESC",
+    "SHIFT"
+  ]
+}

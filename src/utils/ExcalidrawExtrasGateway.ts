@@ -440,13 +440,13 @@ class ExtrasActivationModal extends Modal {
           .setName(t("EXTRAS_GATEWAY_TEMP_ENABLE_TITLE"))
           .setDesc(t("EXTRAS_GATEWAY_TEMP_ENABLE_DESC"))
           .addButton((btn) =>
-            btn.setButtonText("5 Min").onClick(() => onEnable(5)),
+            btn.setButtonText(t("EXTRAS_5_MIN")).onClick(() => onEnable(5)),
           )
           .addButton((btn) =>
-            btn.setButtonText("30 Min").onClick(() => onEnable(30)),
+            btn.setButtonText(t("EXTRAS_30_MIN")).onClick(() => onEnable(30)),
           )
           .addButton((btn) =>
-            btn.setButtonText("1 Hour").onClick(() => onEnable(60)),
+            btn.setButtonText(t("EXTRAS_1_HOUR")).onClick(() => onEnable(60)),
           );
       }
     }

@@ -3865,3 +3865,13 @@ button.excalidraw-font-picker {
     padding-inline: 0;
   }
 }
+/* Japanese labels and long paths in both settings layouts */
+:lang(ja) :is(.excalidraw-settings, .excalidraw-settings-page) .setting-item-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+:lang(ja) :is(.excalidraw-settings, .excalidraw-settings-page) .setting-item-name {
+  white-space: normal;
+}

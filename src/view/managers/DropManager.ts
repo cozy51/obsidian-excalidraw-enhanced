@@ -262,7 +262,7 @@ export class DropManager {
             pointerPosition: this.currentPosition, //the pointer position on canvas at the time of drop
           });
         } catch (e: unknown) {
-          new Notice("On drop hook error. See console log for details");
+          new Notice(t("NOTICE_DROP"));
           errorlog({ where: "ExcalidrawView.onDrop", error: e });
           return false;
         }
@@ -553,7 +553,7 @@ export class DropManager {
                 ea.destroy(),
               );
               if (localFileDragAction !== "embeddable") {
-                new Notice("Not imported to vault. Embedded with local uri.");
+                new Notice(t("NOTICE_LOCAL_URI"));
               }
             } else {
               const ea = getEA(this.view);

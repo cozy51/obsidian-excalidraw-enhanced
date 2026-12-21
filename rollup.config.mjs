@@ -16,10 +16,11 @@ import { buildReactRuntime } from './scripts/buildReactRuntime.mjs';
 import { localExcalidrawTypePaths } from './scripts/excalidrawTypeSource.mjs';
 import { chromaParserOnly } from './scripts/chromaParser.mjs';
 import ts from 'typescript';
+import { localizeEditor } from './scripts/japaneseEditor.mjs';
 
 function compressDeflateBase64(code) {
   // Compress using Node's native zlib at maximum compression
-  const compressed = zlib.deflateSync(Buffer.from(code, "utf-8"), { level: 9 });
+  const compressed = zlib.deflateSync(Buffer.from(code, "utf-8"), { level: 9, memLevel: 6 });
   return compressed.toString("base64");
 }
 
@@ -54,7 +55,7 @@ console.log(`Running: ${process.env.NODE_ENV}; isProd: ${isProd}; isLib: ${isLib
 // Add non-English locales here to embed them as compressed payloads in main.js.
 // When adding a locale file:
 // 1) add its code to this list, 2) build once, 3) if build fails because the locale
-const LANGUAGES = ['ru', 'zh-cn', 'zh-tw', 'es']; //english is not compressed as it is always loaded by default
+const LANGUAGES = ['ru', 'zh-cn', 'zh-tw', 'es', 'ja']; //english is not compressed as it is always loaded by default
 
 function trimLastSemicolon(input) {
   if (input.endsWith(";")) {
@@ -86,16 +87,29 @@ function compressLanguageFile(lang) {
   const inputDir = "./src/lang/locale";
   const filePath = `${inputDir}/${lang}.ts`;
   let content = fs.readFileSync(filePath, "utf-8");
+  // Avoid shipping the same 1,700+ key names twice. Resolve by name at
+  // build time, so moving or omitting Japanese entries never shifts labels.
+  if (lang === "ja") {
+    const properties = (file, source) => ts.createSourceFile(
+      file, source, ts.ScriptTarget.Latest, true,
+    ).statements.find(ts.isExportAssignment).expression.properties;
+    const entries = new Map(properties(filePath, content).map(
+      p => [p.name.text, p.initializer.getText()],
+    ));
+    const english = properties("en.ts", fs.readFileSync(inputDir + "/en.ts", "utf8"));
+    const values = english.map(p => entries.get(p.name.text) ?? "null");
+    return compressDeflateBase64(minifyCode(`x = [${values.join(",")}];`));
+  }
   content = trimLastSemicolon(content.split("export default")[1].trim());
   return compressDeflateBase64(minifyCode(`x = ${content};`));
 }
 
-const excalidrawSource = isLib ? "" : fs.readFileSync(
+const excalidrawSource = isLib ? "" : localizeEditor(fs.readFileSync(
   isProd
     ? "./node_modules/@zsviczian/excalidraw/dist/obsidian/excalidraw.production.min.js"
     : "./node_modules/@zsviczian/excalidraw/dist/obsidian/excalidraw.development.js",
   "utf8",
-);
+));
 const excalidraw_pkg = isLib
   ? ""
   : isProd

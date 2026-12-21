@@ -11,6 +11,7 @@ async function setup(t, overrides = {}) {
     configureObsidianExcalidrawHost() { component++; let active = true; return () => { if (active) { component--; active = false; } }; }, ...overrides };
   Object.assign(globalThis, { window: {}, react: {}, reactDOM: {}, excalidrawLib: null, ReactJSXRuntime: {}, ReactJSXDevRuntime: {}, unpackExcalidraw: () => "reviewed artifact" });
   const graph = sourceHarness({
+    "src/lang/helpers": { t: key => key },
     "obsidian": { Notice: class { constructor(message) { notices.push(message); } } },
     "src/constants/constants": { updateExcalidrawLib() {} },
     "../../utils/ErrorHandler": { errorHandler: { safeEval() { evaluations++; return () => lib; }, handleError: error => errors.push(error), wrapWithTryCatch: fn => fn() } },

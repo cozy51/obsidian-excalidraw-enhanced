@@ -533,7 +533,7 @@ export function renderWebView(
       <webview
         ref={(ref) => view.updateEmbeddableRef(id, ref)}
         className="excalidraw__embeddable"
-        title="Excalidraw Embedded Content"
+        title={t("EMBED_CONTENT_TITLE")}
         allowFullScreen={true}
         src={safeSrc}
         webpreferences="autoplayPolicy=document-user-activation-required"
@@ -548,7 +548,7 @@ export function renderWebView(
     <iframe
       ref={(ref) => view.updateEmbeddableRef(id, ref)}
       className="excalidraw__embeddable"
-      title="Excalidraw Embedded Content"
+      title={t("EMBED_CONTENT_TITLE")}
       allowFullScreen={true}
       allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       sandbox={isDataURL ? DATA_URL_IFRAME_SANDBOX : undefined}
@@ -1283,7 +1283,7 @@ function RenderObsidianView({
             (el: ExcalidrawElement) => el.id === element.id,
           )[0] as ExcalidrawEmbeddableElement;
         if (!el || el.angle !== 0) {
-          new Notice("Sorry, cannot edit rotated Markdown documents");
+          new Notice(t("NOTICE_ROTATION"));
           return;
         }
         const modes = leafRef.current.leaf.view.modes;

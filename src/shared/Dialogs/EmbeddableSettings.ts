@@ -209,9 +209,7 @@ export class EmbeddableSettings extends Modal {
         );
         if (this.app.vault.getAbstractFileByPath(newPath)) {
           new Notice(
-            `File rename failed. A file with this name already exists.\n${
-              newPath
-            }`,
+            t("NOTICE_DUPLICATE") + "\n" + newPath,
             10000,
           );
         } else {
@@ -227,7 +225,7 @@ export class EmbeddableSettings extends Modal {
             );
             dirty = true;
           } catch (e) {
-            new Notice(`File rename failed. ${e}`, 10000);
+            new Notice(t("NOTICE_RENAME") + " " + e, 10000);
           }
         }
       }

@@ -1,0 +1,102 @@
+{
+  "labels": {
+    "tryExcalidrawPlus": "Excalidraw+ を試す",
+    "plusFreeTrial": "14日間の無料体験",
+    "arrowhead_dot": "点",
+    "localFont": "ローカルフォント",
+    "extraSmall": "極小",
+    "extraThin": "極細",
+    "addSelectionToLibrary": "選択した要素をライブラリに追加",
+    "arrange": "配置",
+    "convertToPieSlice": "扇形に変換",
+    "zoomToFitEnlarge": "すべての要素が収まるように拡大",
+    "toggleFrameRole": "フレームの役割を切り替え",
+    "sendToBack": "最背面へ移動",
+    "bringToFront": "最前面へ移動",
+    "fill": "塗りつぶし形式",
+    "opacity": "不透明度",
+    "ungroup": "グループ解除",
+    "align": "整列",
+    "distributeHorizontally": "水平方向に均等配置",
+    "distributeVertically": "垂直方向に均等配置"
+  },
+  "alerts": {
+    "collabNewerVersion": "共同編集者が新しいバージョンを使用しています。共同編集を続けるにはページを再読み込みしてください。"
+  },
+  "errors": {
+    "saveFileError": "ファイルを保存できませんでした。再試行してください。",
+    "exportFileChanged": "ファイルに新しい変更があるため PNG を出力しませんでした。"
+  },
+  "canvasError": {
+    "pngTooLarge": "PNG が大きすぎます。選択範囲や倍率を小さくするか、SVG を選んでください。"
+  },
+  "imageExportDialog": {
+    "pngExported": "PNG を出力しました",
+    "cancelPng": "PNG 出力をキャンセル",
+    "cancelPngSave": "PNG の保存をキャンセル",
+    "finishingPng": "PNG 出力の仕上げ中",
+    "backgroundExport": "バックグラウンドで実行",
+    "stopPng": {
+      "title": "PNG の出力を中止しますか？",
+      "message": "新しい PNG はまだ完成していません。{{fileName}} を上書きしている場合、元の内容はすでに消去されています。",
+      "keep": "出力を続ける",
+      "stop": "出力を中止"
+    },
+    "savePng": "PNG を保存",
+    "largeClipboard": {
+      "title": "画像が大きすぎてクリップボードにコピーできません",
+      "message": "大きな画像はメモリを大量に消費し、貼り付けに失敗する場合があります。コピーできる上限は {{limit}} メガピクセルです。",
+      "saveHint": "画像を縮小してコピーするか、元の解像度で PNG を保存してください。",
+      "copy": "{{width}} × {{height}} でコピー"
+    },
+    "largePng": {
+      "title": "非常に大きな PNG を出力しますか？",
+      "overLimit": "PNG がサイズの上限を超えています",
+      "message": "出力に時間がかかり、一部のアプリで開けない場合があります。想定より大きい場合は遠く離れた要素がないか確認してください。",
+      "reduce": "今回だけ等倍で出力できます。通常の倍率設定は変わりません。",
+      "atOne": "等倍で出力（{{width}} × {{height}}）",
+      "proceed": "そのまま出力"
+    },
+    "label": {
+      "scaleMatchesDisplay": "{{scale}} 倍がこの画面の解像度に一致します",
+      "fileType": "ファイル形式"
+    },
+    "title": {
+      "copySvgToClipboard": "SVG をクリップボードにコピー"
+    },
+    "button": {
+      "download": "{{type}} をダウンロード"
+    },
+    "hint": {
+      "embedScene": "後からファイルを読み込んで図面を編集できます"
+    }
+  },
+  "stats": {
+    "arcSweep": "中心角",
+    "arcStart": "開始角度",
+    "arcShowInDegrees": "{{property}}（クリックで度数表示）",
+    "arcShowInPercent": "{{property}}（クリックで割合表示）"
+  },
+  "toast": {
+    "pastedAsSingleText": "1つのテキスト要素として貼り付けました。",
+    "splitIntoTextElements": "複数のテキスト要素に分割",
+    "pastedAsTextElements": "複数のテキスト要素に分けて貼り付けました。",
+    "pasteAsSingleText": "1つのテキスト要素として貼り付け"
+  },
+  "fontList": {
+    "badge": {
+      "custom": "カスタム",
+      "fallback": "代替フォントを使用中"
+    },
+    "favoriteFonts": "お気に入り",
+    "loadMore": "他のフォントを探す",
+    "loadingMore": "読み込み中…",
+    "searchForMore": "検索してさらに探す",
+    "addToFavorites": "ドラッグしてお気に入りに追加",
+    "removeFromFavorites": "お気に入りから削除",
+    "searchResults": "検索結果",
+    "moreResults": "他に {{count}} 件あります。文字を追加して絞り込めます",
+    "didYouMean": "こちらをお探しですか？",
+    "searching": "検索中…"
+  }
+}

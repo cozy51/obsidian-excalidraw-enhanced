@@ -33,7 +33,11 @@ jobs:
       - name: Install dependencies and build
         run: |
           npm ci
-          npm run build 
+          node scripts/check-ja.mjs
+          npx --no-install tsc --noEmit --skipLibCheck
+          npm run build
+          npm run test:bundle
+          node --check dist/main.js
 
       # 4. Check if the tag has a hyphen (e.g. v2.2.5-beta). If yes, mark as pre-release.
       - name: Determine if Pre-release

@@ -1,3 +1,51 @@
+# Excalidraw Enhanced
+
+Obsidian で図面とノートをつなぐ [Excalidraw プラグイン](https://github.com/zsviczian/obsidian-excalidraw-plugin) の派生版です。Obsidian の言語を日本語にすると、設定、コマンド、描画ツール、通知、初回ガイドなどを日本語で使えます。英語と本家の対応言語も引き続き選べます。訳がない項目には英語を表示します。
+
+[翻訳状況](docs/JA-REPORT.md) ・ [更新手順と手動テスト](docs/ENHANCED-JA.md) ・ [本家の英語 README](#excalidraw)
+
+## インストールと本家からの移行
+
+**本家と同じ ID を使う置き換え版です。同じ保管庫で両方を有効にはできません。** 本家のコマンド ID、スクリプト、設定ファイルの参照を保つため、ID は `obsidian-excalidraw-plugin` のままです。コミュニティプラグインで本家を更新すると、Enhanced が上書きされます。
+
+1. まずテスト用保管庫で試してください。移行前に保管庫とプラグインフォルダ全体をバックアップし、Obsidian を終了します。本家をアンインストールすると設定が消える場合があります。
+2. 公開後は [Enhanced の Releases](https://github.com/cozy51/obsidian-excalidraw-enhanced/releases) から同じ版の `main.js`、`manifest.json`、`styles.css` を取得します。公開前は下記のビルド結果を使います。
+3. 保管庫の `.obsidian/plugins/obsidian-excalidraw-plugin/` に上記3ファイルだけを配置します。設定フォルダを変更している場合はその場所を使います。既存の `data.json`、図面、テンプレート、スクリプトは残します。
+4. Obsidian を起動し、コミュニティプラグインで **Excalidraw Enhanced** を有効にします。元に戻す場合は終了後にバックアップを復元します。
+
+## 使い始める
+
+- コマンドパレットで「Excalidraw」と入力し、新しいタブに図面を作成します。文字や図形を描き、保存して開き直します。
+- ノートに `![[図面名.excalidraw.md]]` と書くと図を表示できます。図面のツールパネルから PNG・SVG に書き出せます。
+- 設定で「自動保存」や「エクスポート」を検索します。Obsidian 1.13 以降の検索対応画面では英語の元の項目名も検索候補に加えています。「検索可能な設定画面を使用」をオフにして再起動すると従来の一覧表示になります。古い Obsidian では一覧表示を使います。
+- スクリプトライブラリでは日本語の概要、英語名、作者などから検索できます。詳細には作者の原文とリンクも残しています。信頼できるスクリプトだけを実行してください。
+
+## 開発と検査
+
+Node.js 22.22.3 以降と npm を使用します。リポジトリ直下で実行してください。
+
+```sh
+npm ci
+node scripts/check-ja.mjs
+npx --no-install tsc --noEmit --skipLibCheck
+npm run build
+npm run test:bundle
+```
+
+配布用の3ファイルは `dist/` に生成されます。ルートの CSS は合成前です。開発用ビルドは `npm run dev` です。既存テスト全体のうち `npm run test:fast` には別途描画エンジンのソースが必要です。[本家の取り込み、エンジンの固定、検査とリリース](docs/ENHANCED-JA.md) を参照してください。
+
+## 対応範囲と制限
+
+本家の保存処理、ファイル形式、Excalidraw Automate API を維持します。日本語辞書、設定検索用の別名、表示調整と検査を追加しました。過去のリリースノート、API リファレンス、外部サイト、作者提供の説明本文やスクリプト固有の画面には英語が残ります。PDF 出力などで必要になる Excalidraw Extras は別プラグインです。
+
+初回配布候補は本家と同じ **2.30.1** です。設定移行やバージョン照合への影響を避けるため、プラグインのバージョンを引き継ぎます。配布元と表示名で本家と区別してください。本家の同名タグからのビルドではなく、基準コミットは `7c01bb52191e39651db34dbb170dd01a3f8c8b33` です。
+
+Zsolt Viczian と本家の貢献者、Excalidraw の開発者に感謝します。リポジトリの [LICENSE](LICENSE) にある GNU AGPL v3 を継承します。本家の npm ライブラリ用 `package.json` には MIT の記載があります。ここではプラグインの配布にルートのライセンスを適用し、対応するソースも提供します。
+
+---
+
+以下は本家の英語版資料です。インストールと更新には上記の手順を使ってください。
+
 # Excalidraw
 
 【English | [简体中文](./docs/zh-cn/README.md)】

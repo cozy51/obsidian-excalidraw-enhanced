@@ -72,7 +72,7 @@ const listOfOutOfSyncImgExports = async (
     const excalidrawFile = app.vault.getAbstractFileByPath(
       maybeExcalidraFilePath,
     );
-    statusEl.innerText = `Status: ${idx + 1}/${totalCount} ${imgFile ? imgFile.name : f.path}`;
+    statusEl.innerText = `${t("PUBLISH_STATUS")}${idx + 1}/${totalCount} ${imgFile ? imgFile.name : f.path}`;
     if (
       !excalidrawFile ||
       !imgFile ||
@@ -118,12 +118,12 @@ export class PublishOutOfDateFilesDialog extends Modal {
   async createForm(recursive: boolean) {
     const detailsEl = this.contentEl.createEl("details");
     detailsEl.createEl("summary", {
-      text: "Video about Obsidian Publish support",
+      text: t("PUBLISH_VIDEO"),
     });
     detailsEl.createEl("br");
     addYouTubeThumbnail(detailsEl, "JC1E-jeiWhI");
-    const p = this.contentEl.createEl("p", { text: "Collecting data..." });
-    const statusEl = this.contentEl.createEl("p", { text: "Status: " });
+    const p = this.contentEl.createEl("p", { text: t("PUBLISH_SCAN") });
+    const statusEl = this.contentEl.createEl("p", { text: t("PUBLISH_STATUS") });
     const files = await listOfOutOfSyncImgExports(
       this.plugin,
       recursive,
@@ -132,12 +132,12 @@ export class PublishOutOfDateFilesDialog extends Modal {
     setElementDisplay(statusEl, "none");
 
     if (!files || files.length === 0) {
-      p.innerText = "No out of date files found.";
+      p.innerText = t("PUBLISH_CURRENT");
       const div = this.contentEl.createDiv({
         cls: "excalidraw-prompt-buttons-div",
       });
       const bClose = div.createEl("button", {
-        text: "Close",
+        text: t("PROMPT_BUTTON_CLOSE"),
         cls: "excalidraw-prompt-button",
       });
       bClose.onclick = () => {
@@ -157,7 +157,7 @@ export class PublishOutOfDateFilesDialog extends Modal {
     }
 
     const filesMap = new Map<TFile, boolean>();
-    p.innerText = "Select files to open.";
+    p.innerText = t("PUBLISH_SELECT");
     files.forEach((f: TFile) => {
       filesMap.set(f, true);
       new Setting(this.contentEl).setName(f.path).addToggle((toggle) =>
@@ -171,7 +171,7 @@ export class PublishOutOfDateFilesDialog extends Modal {
       cls: "excalidraw-prompt-buttons-div",
     });
     const bClose = div.createEl("button", {
-      text: "Close",
+      text: t("PROMPT_BUTTON_CLOSE"),
       cls: "excalidraw-prompt-button",
     });
     bClose.onclick = () => {

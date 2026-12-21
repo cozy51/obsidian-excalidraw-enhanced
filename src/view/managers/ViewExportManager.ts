@@ -131,7 +131,7 @@ export class ViewExportManager {
         JSON.stringify(this.view.getScene(), null, "\t"),
         ".excalidraw",
       );
-      new Notice(`Exported to ${file?.name}`, 6000);
+      new Notice(t("NOTICE_EXPORT") + file?.name, 6000);
       return;
     }
     download(

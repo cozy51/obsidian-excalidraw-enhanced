@@ -119,6 +119,7 @@ function fixture({ recognizeImages = true } = {}) {
     const result = deferred(); requests.push({ ...result, attr, isRenderActive }); return result.promise;
   };
   const mocks = {
+    "src/lang/helpers": { t: key => key },
     obsidian: { TFile, MarkdownRenderChild: RenderChild, Notice: class { constructor(message) { notices.push(message); } } },
     "./drawingEmbedActions": { getDrawingEmbedActions: element => actions.get(element), setDrawingEmbedActions: (element, value) => actions.set(element, value) },
     "./DrawingEmbedControls": { DrawingEmbedControls: class extends RenderChild {

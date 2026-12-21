@@ -1,4 +1,5 @@
-﻿import * as React from "react";
+﻿import { t } from "src/lang/helpers";
+import * as React from "react";
 import { Notice } from "obsidian";
 import { observePointerPress } from "../../../utils/pointerPress";
 
@@ -32,7 +33,7 @@ export class ActionButton extends React.Component<ButtonProps> {
       this.cancelPress?.();
       if (!isVisible()) return;
       if (this.props.longpress) this.props.longpress(event);
-      else new Notice("Cannot pin this action", 3000);
+      else new Notice(t("NOTICE_PIN"), 3000);
     }, 1500);
     this.cancelPress = observePointerPress(button, event.nativeEvent, canceled => {
       window.clearTimeout(tooltip);

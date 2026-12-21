@@ -1,3 +1,4 @@
+import { t } from "src/lang/helpers";
 import { updateExcalidrawLib } from "src/constants/constants";
 import { ExcalidrawLib } from "../../types/excalidrawLib";
 import { PackageLease, Packages } from "../../types/types";
@@ -89,7 +90,7 @@ export class PackageManager {
         "PackageManager constructor",
       );
       new Notice(
-        "Error loading the Excalidraw package. Some features may not work correctly.",
+        t("NOTICE_PACKAGE"),
         10000,
       );
       console.error("Error loading the Excalidraw package", e);

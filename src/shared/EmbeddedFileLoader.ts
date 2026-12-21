@@ -614,7 +614,7 @@ export class EmbeddedFile {
     this.linkParts = getLinkParts(imgPath);
     this.hostPath = hostPath;
     if (!this.linkParts.path) {
-      new Notice(`Excalidraw Error\nIncorrect embedded filename: ${imgPath}`);
+      new Notice(t("NOTICE_BAD_NAME") + imgPath);
       return;
     }
     if (!this.linkParts.width) {
@@ -630,7 +630,7 @@ export class EmbeddedFile {
     if (!this.file) {
       if (this.attemptCounter++ === 0) {
         new Notice(
-          `Excalidraw Warning: could not find image file: ${imgPath}`,
+          t("NOTICE_IMAGE_MISSING") + ": " + imgPath,
           5000,
         );
       }
@@ -1155,7 +1155,7 @@ export class EmbeddedFilesLoader {
       }
       if (file && markdownRendererRecursionWatcthdog.has(file)) {
         new Notice(
-          `Loading of ${file.path}. Please check if there is an inifinite loop of one file embedded in the other.`,
+          t("NOTICE_LOOP") + file.path,
         );
         return null;
       }

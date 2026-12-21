@@ -37,7 +37,7 @@ type LocaleFactory = (
   metaLabel: typeof labelMETA,
   shiftLabel: typeof labelSHIFT,
   pluginVersion: string,
-) => Partial<typeof en>;
+) => Partial<typeof en> | (string | null)[];
 
 type LocaleRuntimeGlobals = {
   unpackBase64Deflate?: (value: string) => string;
@@ -103,11 +103,23 @@ function loadLocale(lang: string): Partial<typeof en> {
       PLUGIN_VERSION,
     );
 
+    if (Array.isArray(x)) {
+      const keys = Object.keys(en);
+      if (keys.length !== x.length) return en;
+      return Object.fromEntries(keys.map((key, index) => [key, x[index]]));
+    }
     return x || en;
   } catch (error) {
     console.error("Error loading locale", loadLocale, error);
     return en;
   }
+}
+
+/** Both the public settings tree and its translated labels use this locale. */
+export function getJapaneseSettingsLabels() {
+  if (LOCALE !== "ja") return null;
+  locale ??= loadLocale(LOCALE);
+  return { english: en, translated: locale };
 }
 
 export function t(str: keyof typeof en): string {

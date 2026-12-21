@@ -2415,7 +2415,7 @@ export default class ExcalidrawView
       }
     }
     if (counter >= 200) {
-      new Notice("Unknown error, save is taking too long");
+      new Notice(t("NOTICE_SAVE_SLOW"));
       return;
     }
     if (!this.semaphores.windowMigrating) {
@@ -4974,7 +4974,7 @@ export default class ExcalidrawView
     ) {
       if (selectedElement) {
         new Notice(
-          "Selected element already has a link. Inserting link as text.",
+          t("NOTICE_HAS_LINK"),
         );
       }
       await this.addText(markdownlink);
@@ -7050,7 +7050,7 @@ export default class ExcalidrawView
     try {
       const newFile = await createOrOverwriteFile(this.app, path, child.text);
       if (!newFile) {
-        new Notice("Unexpected error");
+        new Notice(t("NOTICE_UNEXPECTED"));
         return;
       }
       const ea = getEA(this);
@@ -7063,7 +7063,7 @@ export default class ExcalidrawView
       ea.destroy();
       await this.forceSave(true);
     } catch (e) {
-      new Notice(`Unexpected error: ${e.message}`);
+      new Notice(t("NOTICE_UNEXPECTED") + ": " + e.message);
     }
   }
 
@@ -7086,7 +7086,7 @@ export default class ExcalidrawView
     const { imageEl, embeddedFile } = data;
     const imageDataURL = embeddedFile.getImage(false);
     if (!imageDataURL && !imageDataURL.startsWith("data:")) {
-      new Notice("Image not found");
+      new Notice(t("NOTICE_IMAGE_MISSING"));
       return false;
     }
     const ea = getEA(this);
@@ -7099,11 +7099,11 @@ export default class ExcalidrawView
     let dataURL = embeddedFile.getImage(false);
     if (!dataURL.startsWith("data:")) {
       new Notice(
-        "Attempting to download image from URL. This may take a long while. The operation will time out after max 1 minute",
+        t("NOTICE_FETCHING"),
       );
       dataURL = await getDataURLFromURL(dataURL, embeddedFile.mimeType, 30000);
       if (!dataURL.startsWith("data:")) {
-        new Notice("Failed. Could not download image!");
+        new Notice(t("NOTICE_IMAGE_FETCH"));
         return false;
       }
     }
@@ -7118,7 +7118,7 @@ export default class ExcalidrawView
     api.addFiles(files);
     await ea.addElementsToView(false, true);
     ea.destroy();
-    new Notice("Image successfully converted to local file");
+    new Notice(t("NOTICE_IMAGE_LOCAL"));
   }
 
   public insertLinkAction(linkVal: string) {

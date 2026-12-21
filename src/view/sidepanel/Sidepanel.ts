@@ -239,7 +239,7 @@ export class ExcalidrawSidepanelView extends ItemView {
       cls: "excalidraw-sidepanel__empty",
     });
     this.emptyStateEl.setText(
-      "Excalidraw sidepanel is empty. Run a panel-enabled Excalidraw script to add a panel.",
+      t("PANEL_EMPTY"),
     );
     this.selectEl.disabled = true;
     this.closeButtonEl.disabled = true;
@@ -250,7 +250,7 @@ export class ExcalidrawSidepanelView extends ItemView {
     });
     this.resolveReady?.();
     this.resolveReady = null;
-    this.emptyStateEl.setText("Loading Excalidraw…");
+    this.emptyStateEl.setText(t("PANEL_LOADING"));
     void this.restorePersistedTabs();
     this.updateEmptyStateVisibility();
   }
@@ -584,7 +584,7 @@ export class ExcalidrawSidepanelView extends ItemView {
         this.restoringScriptNames.clear();
         this.backgroundRestoredTabIds.clear();
         this.emptyStateEl?.setText(
-          "Excalidraw sidepanel is empty. Run a panel-enabled Excalidraw script to add a panel.",
+          t("PANEL_EMPTY"),
         );
         this.updateEmptyStateVisibility();
       }

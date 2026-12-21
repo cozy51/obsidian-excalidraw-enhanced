@@ -154,7 +154,7 @@ export class CommandManager {
       this.registerCommands();
       this.setFrameworkCommands(this.plugin.frameworksEnabled);
     } catch (e) {
-      new Notice("Error registering commands", 6000);
+      new Notice(t("NOTICE_INIT_COMMANDS"), 6000);
       console.error("Error registering commands", e);
     }
     this.plugin.logStartupEvent("Commands registered");
@@ -340,7 +340,7 @@ export class CommandManager {
           const decompressed = decompress(compressed[0]);
           if (!decompressed) {
             new Notice(
-              "The compressed string is corrupted. Unable to decompress data.",
+              t("NOTICE_DATA"),
             );
             return;
           }
@@ -386,7 +386,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single embeddable element and try again");
+          new Notice(t("NOTICE_ONE_EMBED"));
           return false;
         }
         if (checking) {
@@ -428,7 +428,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select at least one embeddable element and try again");
+          new Notice(t("NOTICE_ANY_EMBED"));
           return false;
         }
         if (checking) {
@@ -1366,7 +1366,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single image element and try again");
+          new Notice(t("NOTICE_ONE_IMAGE"));
           return false;
         }
         const el = els[0];
@@ -1431,7 +1431,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single image element and try again");
+          new Notice(t("NOTICE_ONE_IMAGE"));
           return false;
         }
         if (checking) {
@@ -1443,7 +1443,7 @@ export class CommandManager {
           const ef = view.excalidrawData.getFile(el.fileId);
           if (!ef) {
             await view.forceSave();
-            new Notice("Select a single image element and try again");
+            new Notice(t("NOTICE_ONE_IMAGE"));
             return false;
           }
 
@@ -1486,7 +1486,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single image element and try again");
+          new Notice(t("NOTICE_ONE_IMAGE"));
           return false;
         }
         if (checking) {
@@ -1498,7 +1498,7 @@ export class CommandManager {
           const ef = view.excalidrawData.getFile(el.fileId);
           if (!ef) {
             await view.forceSave();
-            new Notice("Select a single image element and try again");
+            new Notice(t("NOTICE_ONE_IMAGE"));
             return false;
           }
 
@@ -1529,7 +1529,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single image element and try again");
+          new Notice(t("NOTICE_ONE_IMAGE"));
           return false;
         }
         if (checking) {
@@ -1541,7 +1541,7 @@ export class CommandManager {
         const eq = view.excalidrawData.getEquation(el.fileId);
         if (!ef && !eq) {
           void view.forceSave();
-          new Notice("Please try again.");
+          new Notice(t("ERROR_TRY_AGAIN"));
           return false;
         }
 
@@ -1572,7 +1572,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single back-of-the-note card and try again");
+          new Notice(t("NOTICE_ONE_CARD"));
           return false;
         }
         const embeddableData = view.getEmbeddableLeafElementById(els[0].id);
@@ -1581,7 +1581,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("The selected embeddable is not a back-of-the-note card.");
+          new Notice(t("NOTICE_NOT_CARD"));
           return false;
         }
         if (checking) {
@@ -1607,7 +1607,7 @@ export class CommandManager {
           if (checking) {
             return false;
           }
-          new Notice("Select a single PDF embeddable and try again");
+          new Notice(t("NOTICE_ONE_PDF"));
           return false;
         }
         const isPDF =
@@ -1733,7 +1733,7 @@ export class CommandManager {
               return false;
             }
             new Notice(
-              "Select a single image element or single PDF embeddable and try again",
+              t("NOTICE_IMAGE_OR_PDF"),
             );
             return false;
           }
@@ -1777,7 +1777,7 @@ export class CommandManager {
               await sleep(500);
               ef = excalidrawView.excalidrawData.getFile(imageEl.fileId);
               if (!ef) {
-                new Notice("Select a single image element and try again");
+                new Notice(t("NOTICE_ONE_IMAGE"));
                 return false;
               }
             }
@@ -1807,7 +1807,7 @@ export class CommandManager {
             false,
           );
           if (!imageID) {
-            new Notice(`Can't load image\n\n${imageURL}`);
+            new Notice(t("NOTICE_LOAD_IMAGE") + "\n\n" + imageURL);
             return;
           }
 
@@ -2064,7 +2064,7 @@ export class CommandManager {
             false,
           );
           if (!imageID) {
-            new Notice(`Can't load image\n\n${imageURL}`);
+            new Notice(t("NOTICE_LOAD_IMAGE") + "\n\n" + imageURL);
             ea.destroy();
             return;
           }

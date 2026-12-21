@@ -139,7 +139,7 @@ export default class Taskbone {
       }
       await window.navigator.clipboard.writeText(text);
       new Notice(
-        `I placed the recognized text onto the system clipboard${addToFrontmatter ? " and to document properties" : ""}.`,
+        t(addToFrontmatter ? "OCR_SAVED" : "OCR_COPIED"),
       );
     }
     ea.destroy();
@@ -177,7 +177,7 @@ export default class Taskbone {
 
     if (!content || apiResponse.status !== 200) {
       new Notice(
-        "Something went wrong while processing your request. Please check developer console for more information",
+        t("OCR_FAILED"),
       );
       log(apiResponse);
       return;

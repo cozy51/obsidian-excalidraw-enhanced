@@ -52,7 +52,7 @@ export class InsertPDFModal extends Modal {
 
   onOpen(): void {
     this.containerEl.classList.add("excalidraw-release");
-    this.titleEl.setText(`Import PDF`);
+    this.titleEl.setText(t("IPM_IMPORT"));
     void this.createForm();
   }
 
@@ -204,7 +204,7 @@ export class InsertPDFModal extends Modal {
         importMessage.innerText = "";
       } else {
         hideElement(importButton.buttonEl);
-        importMessage.innerText = `The selected document has ${this.pdfDoc.numPages} pages. Please select pages between 1 and ${this.pdfDoc.numPages}`;
+        importMessage.innerText = t("IPM_RANGE").replace("{total}", String(this.pdfDoc.numPages));
       }
     };
 
@@ -215,7 +215,7 @@ export class InsertPDFModal extends Modal {
       }
       setSanitizedHtml(
         numPagesMessage,
-        `There are <b>${numPages}</b> pages in the selected document.`,
+        t("IPM_COUNT").replace("{count}", String(numPages)),
       );
     };
 
@@ -229,17 +229,11 @@ export class InsertPDFModal extends Modal {
         this.pageDimensionsByPage.clear();
         this.setImageSizeMessage();
       }
-      if (pages.length > 15) {
-        setSanitizedHtml(
-          importPagesMessage,
-          `You are importing <b>${pages.length}</b> pages. ⚠️ This may take a while. ⚠️`,
-        );
-      } else {
-        setSanitizedHtml(
-          importPagesMessage,
-          `You are importing <b>${pages.length}</b> pages.`,
-        );
-      }
+      const message = t("IPM_SELECTED").replace("{count}", String(pages.length));
+      setSanitizedHtml(
+        importPagesMessage,
+        pages.length > 15 ? message + " " + t("IPM_WAIT") : message,
+      );
       importButtonMessages();
     };
 
@@ -358,7 +352,7 @@ export class InsertPDFModal extends Modal {
       );
 
     new Setting(ce)
-      .setName("Lock pages on canvas after import")
+      .setName(t("IPM_LOCK"))
       .addToggle((toggle) => {
         laiToggle = toggle;
         toggle.setValue(this.lockAfterImport).onChange((value) => {
@@ -380,11 +374,11 @@ export class InsertPDFModal extends Modal {
       }
     };
 
-    new Setting(ce).setName("Import direction").addDropdown((dropdown) =>
+    new Setting(ce).setName(t("IPM_DIRECTION")).addDropdown((dropdown) =>
       dropdown
         .addOptions({
-          down: "Top > Down",
-          right: "Left > Right",
+          down: t("IPM_DOWN"),
+          right: t("IPM_RIGHT"),
         })
         .setValue(this.direction)
         .onChange((value) => {
@@ -397,7 +391,7 @@ export class InsertPDFModal extends Modal {
     let columnsText: HTMLDivElement;
     const numColumnsSetting = new Setting(ce);
     numColumnsSetting
-      .setName("Number of columns")
+      .setName(t("IPM_COLUMNS"))
       .addSlider((slider) =>
         slider
           .setLimits(1, 100, 1)
@@ -417,7 +411,7 @@ export class InsertPDFModal extends Modal {
     let rowsText: HTMLDivElement;
     const numRowsSetting = new Setting(ce);
     numRowsSetting
-      .setName("Number of rows")
+      .setName(t("IPM_ROWS"))
       .addSlider((slider) =>
         slider
           .setLimits(1, 100, 1)
@@ -437,7 +431,7 @@ export class InsertPDFModal extends Modal {
 
     let gapSizeText: HTMLDivElement;
     new Setting(ce)
-      .setName("Size of gap between pages")
+      .setName(t("IPM_GAP"))
       .addSlider((slider) =>
         slider
           .setLimits(10, 200, 10)
@@ -456,7 +450,7 @@ export class InsertPDFModal extends Modal {
 
     const initialDims = this.getMaxSelectedPageDimensions();
     const importSizeSetting = new Setting(ce)
-      .setName("Imported page size")
+      .setName(t("IPM_SIZE"))
       .setDesc(
         `${Math.round(initialDims.width * this.importScale)} x ${Math.round(initialDims.height * this.importScale)}`,
       )
@@ -475,10 +469,10 @@ export class InsertPDFModal extends Modal {
     this.setImageSizeMessage();
 
     const actionButton = new Setting(ce)
-      .setDesc("Select a document first")
+      .setDesc(t("IPM_FIRST"))
       .addButton((button) => {
         button
-          .setButtonText("Import PDF")
+          .setButtonText(t("IPM_IMPORT"))
           .setCta()
           .onClick(async () => {
             const ea = getEA(this.view);
@@ -498,7 +492,10 @@ export class InsertPDFModal extends Modal {
             }
             for (let i = 0; i < this.pagesToImport.length; i++) {
               const page = this.pagesToImport[i];
-              importMessage.innerText = `Importing page ${page} (${i + 1} of ${this.pagesToImport.length})`;
+              importMessage.innerText = t("IPM_PROGRESS")
+                .replace("{page}", String(page))
+                .replace("{current}", String(i + 1))
+                .replace("{total}", String(this.pagesToImport.length));
               const dims =
                 this.pageDimensionsByPage.get(page) ?? maxPageDimensions;
               const imgWidth = Math.round(dims.width * this.importScale);

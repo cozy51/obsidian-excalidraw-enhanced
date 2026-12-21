@@ -1149,7 +1149,7 @@ export class ExcalidrawData {
       const mermaidElements = getMermaidImageElements(this.scene.elements);
       if (mermaidElements.length > 0 && !shouldRenderMermaid()) {
         new Notice(
-          "Mermaid images are only supported in Obsidian 1.4.14 and above. Please update Obsidian to see the mermaid images in this drawing. Obsidian mobile 1.4.14 currently only avaiable to Obsidian insiders",
+          t("NOTICE_MERMAID"),
           5000,
         );
       } else {
