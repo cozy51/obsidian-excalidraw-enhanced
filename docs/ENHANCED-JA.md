@@ -54,4 +54,4 @@ node scripts/check-ja.mjs --compare backup-before-upstream
 
 ## リリース
 
-GitHub Actions の Plugin tests で Enhanced の成果物と本家の回帰テストを確認し、上の動作確認後に公開します。最初のタグは Enhanced 側で未使用の `v2.30.1` を想定しています。本家タグをそのまま転載せず、Enhanced の検証済みコミットを指定します。タグを公開すると release.yml がビルドと検査を行い、3ファイルを GitHub Releases に添付します。タグのソース一式と LICENSE にアクセスできることを確認してください。
+GitHub Actions の Plugin tests で Enhanced の成果物と本家の回帰テストを確認し、上の動作確認後に公開します。Release には BRAT で更新できる専用 ID 版の3ファイルを添付します。版の付け方と公開手順は [リリース手順](../release-process.md) を参照してください。最初の版は `2.30.1` です。本家のタグは転載せず、Enhanced の検証済みコミットから公開します。タグのソース一式と LICENSE にアクセスできることも確認してください。

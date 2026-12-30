@@ -24,6 +24,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - run: node scripts/check-release.mjs
       - run: node scripts/check-ja.mjs
       - run: npx --no-install tsc --noEmit --skipLibCheck
       - run: npm run build

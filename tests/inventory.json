@@ -2908,6 +2908,10 @@
       "mode": "direct-module-or-tooling"
     },
     {
+      "path": "scripts/testing/releaseCheck.test.mjs",
+      "mode": "direct-module-or-tooling"
+    },
+    {
       "path": "scripts/testing/reportFiles.test.mjs",
       "mode": "direct-module-or-tooling"
     },

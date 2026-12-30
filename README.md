@@ -6,7 +6,18 @@ Obsidian で図面とノートをつなぐ [Excalidraw プラグイン](https://
 
 ## インストールと本家からの移行
 
-### 専用 ID 版（推奨）
+### BRAT でインストール・更新する（推奨）
+
+[BRAT](https://github.com/TfTHacker/obsidian42-brat) を使うと、専用 ID 版を Obsidian 内でインストールし、以後の更新も受け取れます。[Releases](https://github.com/cozy51/obsidian-excalidraw-enhanced/releases) に公開された版が対象です。
+
+1. 保管庫をバックアップし、本家 Excalidraw をオフにします。**本家と Enhanced を同時に有効にしないでください。**
+2. コミュニティプラグインから BRAT を入れて有効にし、コマンド「BRAT: Plugins: Add a beta plugin for testing」を実行します。
+3. `cozy51/obsidian-excalidraw-enhanced` を入力し、バージョンは最新（Latest）を選びます。特定の版を選ぶと、その版に固定され更新されません。
+4. 「コミュニティプラグイン」で **Excalidraw Enhanced** を有効にします。
+
+更新は BRAT の更新確認コマンド、または起動時の自動更新で行います。専用 ID 版を手動で入れている場合も同じ手順で BRAT に登録できます。設定の `data.json` はそのまま残ります。本家から設定を引き継ぐ方法は下記の手順 3 を参照してください。置き換え版は BRAT の対象外です。
+
+### 専用 ID 版を手動で入れる
 
 リポジトリ直下の [main.js](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/main.js)、[manifest.json](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/manifest.json)、[styles.css](https://github.com/cozy51/obsidian-excalidraw-enhanced/raw/refs/heads/main/styles.css) が専用 ID 版の配布ファイルです。3つとも同じ版を使ってください。
 

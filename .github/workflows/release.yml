@@ -3,12 +3,18 @@ name: Build, Release, and Attest Assets
 on:
   push:
     tags:
-      - '*.*.*'   # Triggers if you tag exactly like: 2.23.0 or 2.23.0-beta-1
-      - 'v*.*.*'  # Triggers if you tag like: v2.23.0 or v2.23.0-beta-1
+      - '*.*.*'   # The tag must equal manifest.json's version, e.g. 2.30.1 or 2.30.2-ja.1
+  # Run from main in the Actions tab: the tag is created from manifest.json's version.
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     name: Create Release and Attest Assets
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     # CRITICAL: Give GitHub the required permissions to sign your files
@@ -18,61 +24,67 @@ jobs:
       attestations: write
 
     steps:
-      # 1. Pull down your repository code
       - name: Checkout code
         uses: actions/checkout@v5
 
-      # 2. Tell the server to install Node 22
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
 
-      # 3. Install dependencies and build assets
-      # This naturally generates dist/manifest.json from the stable one
-      - name: Install dependencies and build
+      - name: Check the version, tag and plugin id
+        id: release
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
+        run: node scripts/check-release.mjs "$RELEASE_TAG"
+
+      # Published versions are immutable: BRAT only updates to a higher version.
+      - name: Refuse to replace an existing release or tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -Fxq -- "$TAG" <<< "$releases"; then
+            echo "::error::Release $TAG already exists. Raise the version in both manifests."
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            tags=$(git ls-remote --tags origin "refs/tags/$TAG")
+            if [[ -n "$tags" ]]; then
+              echo "::error::Tag $TAG already exists. Raise the version or run the tag's own workflow."
+              exit 1
+            fi
+          fi
+
+      # BRAT installs by manifest id, so publish the separate build. The ordinary
+      # dist/ build uses the original plugin's id and would overwrite it.
+      - name: Install dependencies, build and verify
+        env:
+          ENHANCED_SEPARATE: '1'
         run: |
           npm ci
           node scripts/check-ja.mjs
           npx --no-install tsc --noEmit --skipLibCheck
           npm run build
           npm run test:bundle
-          node --check dist/main.js
+          node --check dist/excalidraw-enhanced/main.js
+          node scripts/sync-root.mjs --check
 
-      # 4. Check if the tag has a hyphen (e.g. v2.2.5-beta). If yes, mark as pre-release.
-      - name: Determine if Pre-release
-        id: check-prerelease
-        run: |
-          if [[ "${{ github.ref_name }}" == *"-"* ]]; then
-            echo "is_prerelease=true" >> $GITHUB_OUTPUT
-          else
-            echo "is_prerelease=false" >> $GITHUB_OUTPUT
-          fi
-
-      # 5. Swap to the Beta Manifest if it's a pre-release
-      - name: Prepare Beta Manifest
-        if: steps.check-prerelease.outputs.is_prerelease == 'true'
-        run: |
-          echo "Pre-release detected! Swapping dist/manifest.json with manifest-beta.json..."
-          cp manifest-beta.json dist/manifest.json
-
-      # 6. Generate the cryptographic attestations for your built files
-      # (Because this runs AFTER step 5, it will correctly sign the beta manifest!)
       - name: Attest Build Provenance
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: 'dist/*'
+          subject-path: 'dist/excalidraw-enhanced/*'
 
-      # 7. Automatically create a GitHub Release and attach the files
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.release.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
-            dist/main.js
-            dist/styles.css
-            dist/manifest.json
-          # Dynamically set pre-release based on step 4
-          prerelease: ${{ steps.check-prerelease.outputs.is_prerelease == 'true' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            dist/excalidraw-enhanced/main.js
+            dist/excalidraw-enhanced/styles.css
+            dist/excalidraw-enhanced/manifest.json
+          prerelease: ${{ steps.release.outputs.prerelease == 'true' }}
